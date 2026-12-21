@@ -1,7 +1,9 @@
 const { describe, it, beforeEach } = require('node:test')
 const assert = require('node:assert/strict')
+const fs = require('node:fs')
 const cds = require('@sap/cds')
 
+fs.mkdirSync('gen', { recursive: true })
 const { POST, defaults } = cds.test(__dirname + '/..')
 cds.requires.messaging = { kind: 'file-based-messaging', file: 'gen/messages.txt' }
 

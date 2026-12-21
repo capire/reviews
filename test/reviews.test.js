@@ -1,5 +1,7 @@
+const fs = require('node:fs')
 const cds = require('@sap/cds')
 
+fs.mkdirSync('gen', { recursive: true })
 const { GET, PUT, expect, defaults } = cds.test(__dirname + '/..')
 cds.requires.messaging = { kind: 'file-based-messaging', file: 'gen/messages.txt' }
 
