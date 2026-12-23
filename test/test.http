@@ -1,0 +1,34 @@
+### metadata
+GET http://localhost:4005/odata/v4/reviews/$metadata
+
+### all
+GET http://localhost:4005/odata/v4/reviews/Reviews
+
+### one
+GET http://localhost:4005/odata/v4/reviews/Reviews(subject='201',reviewer='alice')
+
+### like as anonymous user
+POST http://localhost:4005/odata/v4/reviews/like
+Content-Type: application/json
+
+{
+  "review": { "subject": "201", "reviewer": "alice" }
+}
+
+### like as alice
+POST http://localhost:4005/odata/v4/reviews/like
+Content-Type: application/json
+Authorization: Basic alice:alice
+
+{
+  "review": { "subject": "201", "reviewer": "alice" }
+}
+
+### unlike as alice
+POST http://localhost:4005/odata/v4/reviews/unlike
+Content-Type: application/json
+Authorization: Basic alice:alice
+
+{
+  "review": { "subject": "201", "reviewer": "alice" }
+}
