@@ -30,7 +30,7 @@ createApp ({ setup() {
     at: date => date && new Date(date).toDateString(),
 
     async fetch (pattern) {
-      const { data } = await GET `ListOfReviews${pattern ? `?$search=${pattern}` : ''}`
+      const { data } = await GET `ListOfReviews${pattern ? `?$search=${encodeURIComponent(pattern)}` : ''}`
       reviews.value = data
       review.value = undefined
       $('input#search').focus()
@@ -40,8 +40,12 @@ createApp ({ setup() {
       if (index !== undefined) {
         review.value = reviews.value [index]
         const { subject, reviewer } = review.value
-        const { data } = await GET `Reviews/${subject}/${reviewer}/text/$value`
-        review.value.text = data.text
+        // REST path keys do not reliably support encoded slashes.
+        const quote = value => `'${value.replace(/'/g, "''")}'`
+        const filter = `subject eq ${quote(subject)} and reviewer eq ${quote(reviewer)}`
+        const { data } = await GET `Reviews?$select=text&$filter=${encodeURIComponent(filter)}`
+        if (!data.length) { message.failed = 'Review not found'; return }
+        review.value.text = data[0].text
       } else {
         review.value = {}
         setTimeout (()=> $('form > input').focus(), 111)

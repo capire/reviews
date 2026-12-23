@@ -1,4 +1,5 @@
 using { sap.capire.reviews as my } from '../db/schema';
+using from './reviews-constraints';
 
 @odata @rest @hcql service ReviewsService {
 
@@ -24,3 +25,5 @@ using { sap.capire.reviews as my } from '../db/schema';
   action unlike (review: Review);
   type Review : projection on my.Reviews { subject, reviewer }
 }
+
+annotate ReviewsService.Reviews with { liked @readonly; };

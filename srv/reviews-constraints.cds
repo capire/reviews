@@ -8,6 +8,7 @@ annotate ReviewsService.Reviews with @restrict:[
   { grant:'DELETE', to:'admin' },
 ];
 
-// Access control restrictions on actions
-annotate ReviewsService.like   with @requires: 'identified-user';
-annotate ReviewsService.unlike with @restrict: [{ to:'identified-user', where:'user=$user' }];
+// Keep reads public while requiring an identity for the actions.
+annotate ReviewsService with @requires:'any';
+annotate ReviewsService.like with @requires:'identified-user';
+annotate ReviewsService.unlike with @requires:'identified-user';
